@@ -1,0 +1,428 @@
+{
+  "aviso": "Snapshot curado a partir de fontes públicas da ANPD. Cada registro traz fonte, data e versão. Os valores são os publicados pela ANPD até a data de geração; para uso jurídico, confira sempre a fonte original. Nada aqui é parecer jurídico.",
+  "fonte_principal": "ANPD — Agência Nacional de Proteção de Dados (gov.br/anpd)",
+  "formato": "anpd-mcp-snapshot/1",
+  "gerado_em": "2026-12-11",
+  "registros": [
+    {
+      "agente": "Telekall Infoservice",
+      "data": "2023-07-01",
+      "fonte_nome": "ANPD — decisão sancionadora (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-telekall-2023",
+      "infracoes": [
+        "Art. 7º da LGPD (ausência de base legal)",
+        "Art. 41 da LGPD (ausência de encarregado)",
+        "Art. 5º do Regulamento de Fiscalização"
+      ],
+      "resumo": "Primeira multa em dinheiro aplicada pela ANPD: duas multas de R$ 7.200, somando R$ 14.400, contra microempresa de telemarketing de Vila Velha (ES), por tratamento de dados sem base legal, ausência de encarregado e descumprimento de solicitações da ANPD.",
+      "sancoes": [
+        "Multa simples de R$ 14.400",
+        "Advertência"
+      ],
+      "setor": "privado",
+      "tipo": "sancao",
+      "titulo": "Telekall Infoservice — primeira multa pecuniária da LGPD",
+      "valor_multa_brl": 14400.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "Jardim Botânico do Rio de Janeiro",
+      "data": "2023-09-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-jardim-botanico-2023",
+      "infracoes": [],
+      "resumo": "Processo sancionador arquivado: nenhuma infração configurada.",
+      "sancoes": [
+        "Arquivamento"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "Jardim Botânico do Rio de Janeiro — arquivamento",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "IAMSPE — Instituto de Assistência Médica ao Servidor Público Estadual (SP)",
+      "data": "2023-10-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-iamspe-2023",
+      "infracoes": [
+        "Art. 48 da LGPD",
+        "Art. 49 da LGPD"
+      ],
+      "resumo": "Duas advertências e medidas corretivas por falha na comunicação de incidente de segurança (arts. 48 e 49 da LGPD).",
+      "sancoes": [
+        "Advertência (2)",
+        "Medidas corretivas"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "IAMSPE (SP) — comunicação tardia de incidente",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "Secretaria de Estado da Saúde de Santa Catarina",
+      "data": "2023-10-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-saude-sc-2023",
+      "infracoes": [
+        "Art. 38 da LGPD",
+        "Art. 48 da LGPD",
+        "Art. 49 da LGPD",
+        "Art. 5º do Regulamento de Fiscalização"
+      ],
+      "resumo": "Quatro advertências e determinação de aviso a cerca de 300 mil titulares, por falhas ligadas a relatório de impacto, comunicação de incidente e segurança.",
+      "sancoes": [
+        "Advertência (4)",
+        "Aviso a cerca de 300 mil titulares"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "Secretaria da Saúde de Santa Catarina — incidente com ~300 mil titulares",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "INSS — Instituto Nacional do Seguro Social",
+      "data": "2024-01-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-inss-2024",
+      "infracoes": [
+        "Art. 48 da LGPD"
+      ],
+      "resumo": "Publicização da infração por 60 dias por falha na comunicação de incidente (art. 48), com agravante por descumprimento de medida preventiva.",
+      "sancoes": [
+        "Publicização da infração por 60 dias"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "INSS — publicização da infração por 60 dias",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "Ministério da Saúde",
+      "data": "2024-10-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-ministerio-saude-2024",
+      "infracoes": [
+        "Art. 23, III da LGPD",
+        "Art. 38 da LGPD"
+      ],
+      "resumo": "Duas advertências e determinação de elaboração de relatório de impacto, por ausência de encarregado (art. 23, III) e de RIPD (art. 38).",
+      "sancoes": [
+        "Advertência (2)",
+        "Elaboração de RIPD"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "Ministério da Saúde — ausência de encarregado e de RIPD",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "ByteDance Brasil (TikTok)",
+      "data": "2026-08-25",
+      "fonte_nome": "ANPD — decisão sancionadora publicada no DOU em 25/08/2026 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-bytedance-2026",
+      "infracoes": [
+        "Art. 7º da LGPD (R$ 63.176.686,67)",
+        "Art. 6º, VIII da LGPD (R$ 63.176.686,67)",
+        "Art. 6º, X da LGPD (R$ 27.416.297,99)"
+      ],
+      "resumo": "Cinco multas somando R$ 153.769.671,33 por tratamento de dados de crianças e adolescentes sem base legal válida, em feed com cadastro e em feed sem cadastro. A decisão exige eliminação dos dados coletados irregularmente, configurações mais restritivas por padrão para menores de 16 anos, reforço de controles parentais, verificação de idade (ECA Digital) e suspensão de publicidade no feed sem cadastro. Cabe recurso ao Conselho Diretor em 10 dias úteis.",
+      "sancoes": [
+        "Multa simples de R$ 153.769.671,33",
+        "Eliminação de dados",
+        "Medidas corretivas"
+      ],
+      "setor": "privado",
+      "tipo": "sancao",
+      "titulo": "ByteDance Brasil (TikTok) — maior multa da história da ANPD",
+      "valor_multa_brl": 153769671.33,
+      "versao": "2026.12.11"
+    },
+    {
+      "agente": "Prefeitura de Feira de Santana (BA)",
+      "data": "2026-10-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "sancao-feira-santana-2026",
+      "infracoes": [
+        "LGPD — ver decisão original"
+      ],
+      "resumo": "Processo sancionador decidido em outubro de 2026 contra órgão público municipal. Uma das 11 decisões de primeira instância contabilizadas até outubro de 2026.",
+      "sancoes": [
+        "Ver decisão original"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "Prefeitura de Feira de Santana (BA) — decisão de outubro de 2026",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agravantes": [
+        "Reincidência específica: +10% por ocorrência, até 40%",
+        "Reincidência genérica: +5% por ocorrência, até 20%",
+        "Descumprimento de medida preventiva ou corretiva: +20%",
+        "Vantagem econômica obtida com a infração",
+        "Quantidade de titulares afetados e grau do dano"
+      ],
+      "atenuantes": [
+        "Cessação da infração antes do procedimento preparatório: redução de 75%",
+        "Cessação até a instauração do processo sancionador: redução de 50%",
+        "Cessação até a decisão de primeira instância: redução de 30%",
+        "Cooperação com a fiscalização",
+        "Adoção de medidas corretivas"
+      ],
+      "classificacao": [
+        "leve",
+        "media",
+        "grave"
+      ],
+      "data": "2023-02-24",
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 4/2023 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "dosimetria-regulamento-2023",
+      "resumo": "Aprovado pela Resolução CD/ANPD nº 4, de 24/02/2023. Define como a ANPD transforma uma infração em número: classifica a infração (leve, média ou grave), define o valor-base considerando classificação, faturamento do infrator e grau do dano, soma agravantes, desconta atenuantes e aplica os tetos legais (multa simples de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração).",
+      "teto_percentual_faturamento": 0.02,
+      "teto_por_infracao_brl": 50000000.0,
+      "tipo": "dosimetria",
+      "titulo": "Regulamento de Dosimetria e Aplicação de Sanções Administrativas (vigente)",
+      "versao": "2026.12.11"
+    },
+    {
+      "audiencia": "2026-10-29",
+      "data_fim": "2026-11-30",
+      "data_inicio": "2026-10-15",
+      "fonte_nome": "ANPD — Aviso de Consulta Pública ANPD nº 3/2026 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/participacao-social/audiencias-e-consultas-publicas/consultas-publicas",
+      "id": "consulta-cp-03-2026",
+      "resumo": "Minuta de resolução que altera o Regulamento de Dosimetria e Aplicação de Sanções Administrativas (Res. CD/ANPD nº 4/2023) para contemplar as novas competências da ANPD: ECA Digital (Lei 15.211/2025) e Decretos 12.975 e 12.976/2026 (Marco Civil da Internet). A minuta amplia os destinatários, cria régua própria para infrações do ECA Digital e do Marco Civil, disciplina cumulação de sanções e separa a base de cálculo por regime. Contribuições de 15/10 a 30/11/2026 pela Plataforma Brasil Participativo; audiência pública virtual em 29/10/2026.",
+      "status": "encerrada",
+      "tipo": "consulta_publica",
+      "titulo": "Consulta Pública 03/2026 — revisão do Regulamento de Dosimetria",
+      "versao": "2026.12.11"
+    },
+    {
+      "data_fim": "2026-07-24",
+      "data_inicio": "2026-06-09",
+      "fonte_nome": "ANPD — notícia oficial 25/11/2026 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-e-cgu-lancam-guia-orientativo-sobre-a-lei-de-acesso-a-informacao-e-a-protecao-de-dados-pessoais",
+      "id": "consulta-guia-transparencia-2026",
+      "resumo": "Versão preliminar do Guia de Transparência e Proteção de Dados Pessoais (ANPD + CGU) submetida a consulta pública na Plataforma Brasil Participativo, de 09/06 a 24/07/2026, com 171 contribuições. O item mais comentado (54 contribuições) foi o capítulo 5, sobre publicidade de dados pessoais.",
+      "status": "encerrada",
+      "tipo": "consulta_publica",
+      "titulo": "Consulta pública — Guia de Transparência e Proteção de Dados Pessoais",
+      "versao": "2026.12.11"
+    },
+    {
+      "autores": [
+        "ANPD",
+        "CGU"
+      ],
+      "data": "2026-11-25",
+      "fonte_nome": "ANPD e CGU — notícia oficial 25/11/2026 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-e-cgu-lancam-guia-orientativo-sobre-a-lei-de-acesso-a-informacao-e-a-protecao-de-dados-pessoais",
+      "id": "guia-transparencia-2026",
+      "resumo": "Publicado por ANPD e CGU em 25/11/2026. Primeiro entendimento conjunto dos dois órgãos sobre como aplicar, ao mesmo tempo, a LAI (Lei 12.527/2011) e a LGPD. Premissa central: a LGPD não cria sigilo e não autoriza negar acesso só porque o documento contém dados pessoais; a restrição, quando houver, baseia-se na LAI (art. 31). Traz o Teste de Interesse Público e entendimentos sobre publicidade de dados pessoais.",
+      "temas": [
+        "LAI",
+        "LGPD",
+        "transparência pública",
+        "publicidade de dados pessoais",
+        "Teste de Interesse Público"
+      ],
+      "tipo": "guia",
+      "titulo": "Guia de Transparência e Proteção de Dados Pessoais no âmbito do Poder Executivo Federal",
+      "versao": "2026.12.11"
+    },
+    {
+      "autores": [
+        "ANPD"
+      ],
+      "data": "2023-01-01",
+      "fonte_nome": "ANPD — materiais educativos e publicações (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-poder-publico-anpd-versao-final",
+      "id": "guia-poder-publico-2023",
+      "resumo": "Orienta órgãos e entidades do Poder Público sobre as hipóteses legais e o regime jurídico do tratamento de dados pessoais pela Administração Pública.",
+      "temas": [
+        "Poder Público",
+        "hipóteses legais",
+        "art. 23 da LGPD"
+      ],
+      "tipo": "guia",
+      "titulo": "Guia Orientativo — Tratamento de Dados Pessoais pelo Poder Público",
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "autores": [
+        "ANPD"
+      ],
+      "data": "2023-01-01",
+      "fonte_nome": "ANPD — materiais educativos e publicações (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/web-guia-anpd-tratamento-de-dados-para-fins-academicos.pdf",
+      "id": "guia-fins-academicos-2023",
+      "resumo": "Orienta o tratamento de dados pessoais para fins acadêmicos e para a realização de estudos e pesquisas, com as hipóteses legais aplicáveis.",
+      "temas": [
+        "pesquisa acadêmica",
+        "estudos",
+        "hipóteses legais"
+      ],
+      "tipo": "guia",
+      "titulo": "Guia Orientativo — Tratamento de dados pessoais para fins acadêmicos e estudos e pesquisas",
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "data": "2026-12-08",
+      "fonte_nome": "ANPD — comunicações de incidente de segurança; Res. CD/ANPD nº 15/2024 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "estatistica-incidentes-2026",
+      "metricas": {
+        "avisos_incidente_2025": 395,
+        "avisos_incidente_2026": 971,
+        "guarda_registro_anos": 5,
+        "prazo_comunicacao_dias_uteis": 3,
+        "prazo_relatorio_completo_dias_uteis": 20,
+        "variacao_percentual": 146.0
+      },
+      "resumo": "A ANPD recebeu 971 avisos de incidente de segurança em 2026, contra 395 em 2025 — crescimento de 146%. O prazo de comunicação é de 3 dias úteis a partir da confirmação do incidente (Res. CD/ANPD nº 15/2024); a comunicação pode ser preliminar e complementada em 20 dias úteis. O registro dos incidentes deve ser guardado por ao menos 5 anos.",
+      "tipo": "estatistica",
+      "titulo": "Comunicações de incidente de segurança (art. 48 da LGPD)",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2026-10-01",
+      "fonte_nome": "ANPD — Painel da Fiscalização (out/2026) e Balanço ANPD 6 anos (nov/2026)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "estatistica-processos-2026",
+      "metricas": {
+        "decisoes_empresas": 2,
+        "decisoes_orgaos_publicos": 9,
+        "decisoes_primeira_instancia_out_2026": 11,
+        "multas_aplicadas_total_brl": 153784071.33,
+        "processos_abertos_junho_2026": 19,
+        "processos_abertos_total_out_2026": 37
+      },
+      "resumo": "Em junho de 2026 a ANPD abriu 19 novos processos administrativos sancionadores — a maior leva da sua história, mais do que em um único mês em todos os anos anteriores somados. Até outubro de 2026 havia 37 processos abertos (Painel da Fiscalização) e 11 decisões de primeira instância (9 contra órgãos públicos, 2 contra empresas; 1 arquivamento sem sanção).",
+      "tipo": "estatistica",
+      "titulo": "Processos administrativos sancionadores — panorama 2026",
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "data": "2025-12-23",
+      "eixo": 1,
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 30/2025 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "tema-direitos-titulares",
+      "resumo": "Eixo 1 do Mapa de Temas Prioritários 2026–2027 (Res. CD/ANPD nº 30, de 23/12/2025): fiscalização dos direitos dos titulares, com atenção a dados biométricos, de saúde e financeiros, e ao uso secundário para publicidade e perfilamento.",
+      "tipo": "tema_prioritario",
+      "titulo": "Direitos dos titulares (Mapa de Temas Prioritários 2026–2027)",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2025-12-23",
+      "eixo": 2,
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 30/2025; Lei nº 15.211/2025",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "tema-criancas-adolescentes",
+      "resumo": "Eixo 2 do Mapa de Temas Prioritários 2026–2027: proteção de crianças e adolescentes no ambiente digital, reforçado pelo ECA Digital (Lei nº 15.211/2025). É o eixo da maior multa da ANPD até hoje (ByteDance/TikTok, R$ 153,7 milhões, ago/2026).",
+      "tipo": "tema_prioritario",
+      "titulo": "Crianças e adolescentes no ambiente digital (Mapa 2026–2027)",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2025-12-23",
+      "eixo": 3,
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 30/2025",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "tema-poder-publico",
+      "resumo": "Eixo 3 do Mapa de Temas Prioritários 2026–2027: tratamento de dados pessoais pelo Poder Público. Nove das onze decisões sancionadoras até out/2026 atingiram órgãos públicos, quase sempre depois de um incidente de segurança mal comunicado.",
+      "tipo": "tema_prioritario",
+      "titulo": "Tratamento de dados pelo Poder Público (Mapa 2026–2027)",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2025-12-23",
+      "eixo": 4,
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 30/2025; Agenda Regulatória 2025–2026",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "tema-ia-emergentes",
+      "resumo": "Eixo 4 do Mapa de Temas Prioritários 2026–2027: inteligência artificial e tecnologias emergentes. A Agenda Regulatória 2025–2026 (item 6 — IA) prevê parâmetros para o art. 20 da LGPD e para treinamento e uso de sistemas de IA, incluindo direitos dos titulares, princípios, hipóteses legais e governança.",
+      "tipo": "tema_prioritario",
+      "titulo": "IA e tecnologias emergentes (Mapa 2026–2027)",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2026-02-25",
+      "fonte_nome": "Planalto — Lei nº 15.352/2026",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "norma-lei-15352-2026",
+      "resumo": "Lei de 25/02/2026 que transformou a ANPD em autarquia de natureza especial — uma agência reguladora de fato, com autonomia funcional, técnica, decisória, administrativa e financeira e carreira própria de fiscalização.",
+      "tipo": "norma",
+      "titulo": "Lei nº 15.352/2026 — ANPD vira agência reguladora",
+      "versao": "2026.12.11"
+    },
+    {
+      "data": "2024-04-01",
+      "fonte_nome": "ANPD — Resolução CD/ANPD nº 15/2024 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "norma-res-15-2024",
+      "resumo": "Regulamenta o art. 48 da LGPD: incidente de segurança é qualquer evento confirmado relacionado à violação da confidencialidade, integridade e disponibilidade de dados pessoais. Comunicação à ANPD e aos titulares em 3 dias úteis a partir da confirmação; comunicação preliminar pode ser complementada em 20 dias úteis; registro guardado por ao menos 5 anos.",
+      "tipo": "norma",
+      "titulo": "Resolução CD/ANPD nº 15/2024 — Regulamento de Comunicação de Incidente de Segurança",
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "data": "2025-09-01",
+      "fonte_nome": "Planalto — Lei nº 15.211/2025",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "norma-eca-digital-2025",
+      "resumo": "Estatuto Digital da Criança e do Adolescente. Amplia as competências da ANPD e é um dos motivos da revisão do Regulamento de Dosimetria (CP 03/2026).",
+      "tipo": "norma",
+      "titulo": "ECA Digital — Lei nº 15.211/2025",
+      "versao": "2026.12.11",
+      "data_aproximada": true
+    },
+    {
+      "agente": "Escolas do Paraná (biometria para frequência)",
+      "data": "2026-11-28",
+      "fonte_nome": "ANPD — Despacho 2/2026 (gov.br/anpd)",
+      "fonte_url": "https://www.gov.br/anpd/pt-br",
+      "id": "despacho-biometria-parana-2026",
+      "infracoes": [
+        "Art. 11 da LGPD (dados sensíveis)"
+      ],
+      "resumo": "A ANPD suspendeu o uso de biometria para registro de frequência nas escolas do Paraná (Despacho 2/2026, de 28/11/2026). Dado biométrico é dado pessoal sensível (art. 11 da LGPD) e exige base legal própria e mais restrita.",
+      "sancoes": [
+        "Suspensão do tratamento (biometria)"
+      ],
+      "setor": "publico",
+      "tipo": "sancao",
+      "titulo": "Despacho 2/2026 — suspensão da biometria nas escolas do Paraná",
+      "valor_multa_brl": 0.0,
+      "versao": "2026.12.11"
+    }
+  ],
+  "versao": "2026.12.11"
+}

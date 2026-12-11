@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anpd-mcp — Dados vivos e versionados da ANPD para agentes de IA</title>
+<meta name="description" content="Servidor MCP com dados vivos e versionados da ANPD: decisões sancionadoras, dosimetria (CP 03/2026), consultas públicas, guias e estatísticas de incidentes — cada dado com fonte, data e versão.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="styles.css">
+<script src="frame-buster.js"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-inner">
+    <div class="marca">
+      <span class="marca-selo" aria-hidden="true">ANPD</span>
+      <div>
+        <h1>anpd-mcp</h1>
+        <p class="subtitulo">Dados vivos e versionados da ANPD para agentes de IA</p>
+      </div>
+    </div>
+    <nav class="acoes">
+      <a class="botao botao-claro" href="https://github.com/ManoelVictorD/anpd-mcp">Ver no GitHub</a>
+      <a class="botao botao-ambar" href="#playground">Testar o playground</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-texto">
+      <p class="kicker">Servidor MCP &middot; Python &middot; LGPD</p>
+      <h2>O agente que aconselha sobre LGPD não precisa mais responder com regra velha.</h2>
+      <p class="hero-desc">O <strong>anpd-mcp</strong> entrega ao agente os dados da ANPD com <strong>fonte, data e versão</strong> em cada registro: decisões sancionadoras, dosimetria, consultas públicas, guias e estatísticas de incidentes. O dado é versionado — o agente sabe o que mudou desde a última versão que viu.</p>
+      <dl class="numeros" id="numeros">
+        <div><dt>registros no snapshot</dt><dd id="num-registros">—</dd></div>
+        <div><dt>versão do snapshot</dt><dd id="num-versao">—</dd></div>
+        <div><dt>maior multa aplicada</dt><dd>R$ 153,7 mi</dd></div>
+        <div><dt>avisos de incidente em 2026</dt><dd>971</dd></div>
+      </dl>
+    </div>
+    <div class="hero-cartao">
+      <h3>Por que não é só mais um MCP de LGPD?</h3>
+      <ul>
+        <li><strong>Dados, não auditoria.</strong> Outros projetos auditam políticas; este entrega os dados vivos da ANPD.</li>
+        <li><strong>Versionado.</strong> Cada snapshot tem data e diff contra a versão anterior.</li>
+        <li><strong>Com fonte.</strong> Todo registro cita a fonte oficial — nada de resposta sem origem.</li>
+        <li><strong>Estimativa honesta.</strong> A dosimetria é declarada como estimativa educativa, com a fórmula à mostra.</li>
+      </ul>
+      <p class="hero-aviso">Nada aqui é parecer jurídico. Para uso jurídico, confira a fonte original de cada registro.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="ferramentas">
+    <h2>Catálogo das ferramentas</h2>
+    <p class="secao-desc">Nove tools MCP, todas com validação de entrada, rate limit por tool, teto de resposta e saída marcada como dado (nunca como instrução).</p>
+    <div class="grade-ferramentas" id="grade-ferramentas"></div>
+  </section>
+
+  <section class="secao" id="playground">
+    <h2>Playground de consulta</h2>
+    <p class="secao-desc">O playground roda no seu navegador, sobre o mesmo snapshot que o servidor usa. É uma demonstração — o servidor MCP de verdade roda via stdio ou HTTP/SSE (veja o README).</p>
+    <div class="abas" role="tablist" aria-label="Consultas">
+      <button id="aba-busca" class="aba ativa" role="tab" aria-selected="true">Buscar</button>
+      <button id="aba-sancoes" class="aba" role="tab" aria-selected="false">Sanções</button>
+      <button id="aba-dosimetria" class="aba" role="tab" aria-selected="false">Dosimetria</button>
+      <button id="aba-prazo" class="aba" role="tab" aria-selected="false">Prazo do art. 48</button>
+    </div>
+
+    <div class="painel" id="painel-busca">
+      <label for="busca">Termo de busca</label>
+      <div class="linha-form">
+        <input id="busca" type="search" placeholder="Ex.: TikTok, biometria, dosimetria" autocomplete="off">
+        <button class="botao botao-verde" id="btn-busca" type="button">Buscar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>anpd_buscar</code>.</p>
+    </div>
+
+    <div class="painel oculto" id="painel-sancoes">
+      <div class="linha-form">
+        <label for="filtro-ano">Ano
+          <select id="filtro-ano">
+            <option value="">Todos</option>
+            <option value="2023">2023</option>
+            <option value="2024">2024</option>
+            <option value="2026" selected>2026</option>
+          </select>
+        </label>
+        <label for="filtro-setor">Setor
+          <select id="filtro-setor">
+            <option value="">Todos</option>
+            <option value="publico">Público</option>
+            <option value="privado">Privado</option>
+          </select>
+        </label>
+        <label class="check"><input id="filtro-multa" type="checkbox"> Só com multa em dinheiro</label>
+        <button class="botao botao-verde" id="btn-sancoes" type="button">Listar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>anpd_listar_sancoes</code>.</p>
+    </div>
+
+    <div class="painel oculto" id="painel-dosimetria">
+      <div class="linha-form">
+        <label for="dos-class">Classificação
+          <select id="dos-class">
+            <option value="leve">Leve</option>
+            <option value="media">Média</option>
+            <option value="grave" selected>Grave</option>
+          </select>
+        </label>
+        <label for="dos-fat">Faturamento anual (R$)
+          <input id="dos-fat" type="number" min="0" step="1000" value="100000000">
+        </label>
+        <label for="dos-cess">Cessação
+          <select id="dos-cess">
+            <option value="sem_cessacao" selected>Sem cessação</option>
+            <option value="antes_procedimento">Antes do procedimento (−75%)</option>
+            <option value="ate_instauracao">Até a instauração (−50%)</option>
+            <option value="ate_primeira_instancia">Até a 1ª instância (−30%)</option>
+          </select>
+        </label>
+        <button class="botao botao-verde" id="btn-dosimetria" type="button">Estimar</button>
+      </div>
+      <p class="dica">Equivale à tool <code>anpd_consultar_dosimetria</code>. Estimativa educativa — não é parecer jurídico.</p>
+    </div>
+
+    <div class="painel oculto" id="painel-prazo">
+      <label for="prazo-data">Data da confirmação do incidente</label>
+      <div class="linha-form">
+        <input id="prazo-data" type="date" value="2026-12-10">
+        <button class="botao botao-verde" id="btn-prazo" type="button">Calcular prazo</button>
+      </div>
+      <p class="dica">Equivale à tool <code>anpd_prazo_incidente</code> — art. 48 da LGPD + Res. CD/ANPD nº 15/2024 (3 dias úteis; relatório completo em 20 dias úteis).</p>
+    </div>
+
+    <div class="resultado" id="resultado" aria-live="polite">
+      <p class="resultado-vazio">Faça uma consulta para ver o resultado aqui — com fonte, data e versão de cada registro.</p>
+    </div>
+  </section>
+
+  <section class="secao" id="dados">
+    <h2>Os dados — versão e fontes</h2>
+    <p class="secao-desc">O snapshot é curado a partir de fontes públicas da ANPD. Cada versão tem data, lista de fontes e diff contra a anterior.</p>
+    <div class="cartao-dados">
+      <dl class="meta-dados">
+        <div><dt>Versão atual</dt><dd id="meta-versao">—</dd></div>
+        <div><dt>Gerado em</dt><dd id="meta-data">—</dd></div>
+        <div><dt>Registros</dt><dd id="meta-total">—</dd></div>
+        <div><dt>Diff da versão</dt><dd id="meta-diff">—</dd></div>
+      </dl>
+      <h3>Destaques do snapshot</h3>
+      <ul class="destaques">
+        <li><strong>25/08/2026 — ByteDance (TikTok):</strong> R$ 153.769.671,33, a maior multa da ANPD, por dados de crianças e adolescentes sem base legal.</li>
+        <li><strong>CP 03/2026:</strong> consulta pública (15/10–30/11/2026) revisando a dosimetria — inclui ECA Digital e Decretos 12.975/12.976/2026.</li>
+        <li><strong>971 avisos de incidente em 2026</strong> contra 395 em 2025 (+146%). Prazo de comunicação: 3 dias úteis.</li>
+        <li><strong>25/11/2026 — Guia de Transparência e Proteção de Dados Pessoais</strong> (ANPD + CGU): a LGPD não cria sigilo.</li>
+      </ul>
+      <p><a href="data/snapshot.json">Baixar o snapshot completo (JSON)</a> · <a href="https://github.com/ManoelVictorD/anpd-mcp">Código-fonte e atualização versionada</a></p>
+    </div>
+  </section>
+
+  <section class="secao" id="instalar">
+    <h2>Instalar e usar</h2>
+    <pre class="codigo"><code>pip install anpd-mcp
+# ou, a partir do código:
+pip install -e .
+
+# stdio (Claude Desktop, agentes locais)
+python -m anpd_mcp
+
+# HTTP/SSE (demonstração local)
+python -m anpd_mcp --transport streamable-http --port 8000</code></pre>
+    <p class="secao-desc">Configuração de cliente MCP (stdio): <code>command: python</code>, <code>args: ["-m", "anpd_mcp"]</code>. Detalhes e as 9 tools no <a href="https://github.com/ManoelVictorD/anpd-mcp">README do repositório</a>.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><strong>anpd-mcp</strong> — dados vivos e versionados da ANPD para agentes de IA. Projeto de Manoel Victor Duarte (Armadaine — IA Aplicada, Dados, Cloud, LGPD e Cybersecurity). Licença MIT.</p>
+  <p>Os dados são públicos e curados da ANPD; este projeto não é afiliado à ANPD. Nada aqui é parecer jurídico.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

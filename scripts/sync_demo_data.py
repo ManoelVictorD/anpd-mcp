@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Sincroniza o snapshot com a demo do Pages.
+
+Copia data/snapshot.json -> docs/data/snapshot.json (a demo é estática e
+só serve o que está em docs/). O CI verifica que os dois arquivos são
+idênticos — a demo nunca serve dado diferente do servidor.
+
+Uso: python scripts/sync_demo_data.py [--check]
+  --check: só verifica, sem copiar (usado no CI).
+"""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+from pathlib import Path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Sincroniza o snapshot com a demo.")
+    parser.add_argument("--check", action="store_true", help="Só verifica, sem copiar.")
+    args = parser.parse_args()
+    raiz = Path(__file__).resolve().parent.parent
+    origem = raiz / "data" / "snapshot.json"
+    destino = raiz / "docs" / "data" / "snapshot.json"
+    if args.check:
+        if not destino.exists():
+            print("ERRO: docs/data/snapshot.json não existe — rode scripts/sync_demo_data.py")
+            return 1
+        if origem.read_bytes() != destino.read_bytes():
+            print("ERRO: docs/data/snapshot.json divergente de data/snapshot.json — rode scripts/sync_demo_data.py")
+            return 1
+        print("demo em sincronia com o snapshot")
+        return 0
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(origem, destino)
+    print(f"copiado: {origem} -> {destino}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

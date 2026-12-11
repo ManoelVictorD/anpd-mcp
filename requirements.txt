@@ -1,0 +1,6 @@
+# Dependências de runtime — pinadas (pip-audit + Trivy no CI, A2).
+# Gerado a partir de pyproject.toml; atualizar com `pip-compile` ou à mão
+# e rodar `pip-audit -r requirements.txt` antes de commitar.
+mcp==2.3.0
+pydantic==2.14.4
+httpx==0.28.1
