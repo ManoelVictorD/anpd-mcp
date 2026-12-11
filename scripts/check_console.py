@@ -36,6 +36,13 @@ def _porta_livre() -> int:
         return s.getsockname()[1]
 
 
+def _limpa_log(s: object) -> str:
+    """CWE-117 (passada 4, 11/12/2026): o texto vem do console da PÁGINA
+    (dado não confiável) e é impresso no log do CI — \r/\n forjam linhas.
+    Sanitiza no ponto central, antes de guardar."""
+    return str(s).replace("\r", " ").replace("\n", " ")
+
+
 def verificar(url: str) -> list[str]:
     """Abre a URL e devolve as mensagens de console + erros de página."""
     try:
@@ -50,9 +57,9 @@ def verificar(url: str) -> list[str]:
         kwargs = {"executable_path": executavel} if executavel else {}
         navegador = p.chromium.launch(**kwargs)
         pagina = navegador.new_page()
-        pagina.on("console", lambda m: mensagens.append(f"console.{m.type}: {m.text}"))
-        pagina.on("pageerror", lambda e: mensagens.append(f"pageerror: {e}"))
-        pagina.on("requestfailed", lambda r: mensagens.append(f"requestfailed: {r.url} {r.failure}"))
+        pagina.on("console", lambda m: mensagens.append(_limpa_log(f"console.{m.type}: {m.text}")))
+        pagina.on("pageerror", lambda e: mensagens.append(_limpa_log(f"pageerror: {e}")))
+        pagina.on("requestfailed", lambda r: mensagens.append(_limpa_log(f"requestfailed: {r.url} {r.failure}")))
         pagina.goto(url, wait_until="networkidle")
         pagina.wait_for_timeout(1500)
         # Interação básica: busca, filtro e aba do playground.
@@ -68,7 +75,7 @@ def verificar(url: str) -> list[str]:
                     botao.click()
                     pagina.wait_for_timeout(300)
         except Exception as e:  # noqa: BLE001 — interação é best-effort; o console é o veredito
-            mensagens.append(f"interacao-falhou: {e}")
+            mensagens.append(_limpa_log(f"interacao-falhou: {e}"))
         navegador.close()
     return mensagens
 
