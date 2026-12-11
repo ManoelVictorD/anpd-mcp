@@ -102,6 +102,7 @@ O servidor só lê dado público da ANPD — não há autenticação, dado de us
 - **CI bloqueante:** Gitleaks (histórico completo) + trava A51, TruffleHog com verificação de validade, `pip-audit`, CodeQL (security-extended), Semgrep com SARIF, Trivy, dependency review, SBOM, Zizmor, verificação de `actions.lock`, fuzzing (Atheris), Socket Firewall e ZAP DAST semanal contra o site ao vivo.
 
 Ver [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades e [`THREAT-MODEL.md`](THREAT-MODEL.md) para o modelo de ameaças completo (baseline A1–A51).
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/feedback/tags/s7nvmww8j731el6wr3ghhqb46/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Desenvolvimento
 

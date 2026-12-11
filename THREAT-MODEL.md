@@ -94,7 +94,7 @@ Legenda: ✅ PASSA · ⚠️ P2 com motivo registrado · N/A com motivo.
 | A46 Fuzzing | ✅ | Atheris em `fuzz/fuzz_validate.py` (validador + sanitização), job `fuzz.yml` com 5000 runs |
 | A47 Socket.dev | ✅ | Workflow `socket.yml` (firewall-free, `sfw pip install -r requirements.txt`) |
 | A48 Modelos de ML em formato seguro | N/A | Não há modelo de ML neste projeto |
-| A49 Canary tokens | ⚠️ P2 — motivo registrado | Canary do tipo URL exige criação manual em canarytokens.org com o e-mail de monitoramento do mantenedor; não foi criada nesta passada porque exige conta/e-mail dele. NUNCA canary do tipo credencial (tripularia o A1). Gatilho de revisita: criar a canary na próxima passada com o e-mail dele e plantar a URL no README. |
+| A49 Canary tokens | ✅ PLANTADA 11/12 | URL: https://canarytokens.com/feedback/tags/s7nvmww8j731el6wr3ghhqb46/post.jsp — alerta para victorduarterabelo@gmail.com. Tipo URL (nunca credencial). |
 | A50 security.txt | ✅ | `docs/.well-known/security.txt` (RFC 9116) com contato e prazo |
 | A51 Config do Gitleaks não anula detecção | ✅ | `.gitleaks.toml` com `[extend] useDefault = true` + passo de validação (trava) no job `gitleaks` do CI |
 
@@ -121,7 +121,7 @@ A demo no Pages é estática, sem dado de usuário: A7 com compensação (CSP vi
 | Snapshot curado (não em tempo real) | A ANPD não tem API pública; o snapshot versionado e datado é o desenho honesto | Quando a ANPD publicar API ou feed oficial |
 | Percentual-base da dosimetria é de referência, não a tabela oficial | Declarado na resposta; a tabela oficial está no Anexo da Res. 4/2023 | Quando a CP 03/2026 virar resolução (a régua muda) |
 | Prazos do art. 48 só com feriados nacionais | Documentado na resposta; feriados locais variam por município | Se houver demanda por calendário por UF |
-| A49 canary URL não criada | P2 com motivo registrado (exige e-mail do mantenedor) | Próxima passada com o e-mail dele |
+| A49 canary URL | ✅ Plantada 11/12 — https://canarytokens.com/feedback/tags/s7nvmww8j731el6wr3ghhqb46/post.jsp | Alerta para victorduarterabelo@gmail.com |
 
 ## 6. Auditoria
 
