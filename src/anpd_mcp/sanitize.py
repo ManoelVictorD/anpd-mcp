@@ -94,7 +94,9 @@ _CONFUSABLES = str.maketrans(
 
 # Zero-width/bidi entre letras ("ig\u200bnore") contornava a detecção
 # (auditoria 12/12): removidos da cópia de detecção.
-_INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff\u2060\u00ad\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"))
+_INVISIBLE_CHARS = "\u200b\u200c\u200d\ufeff\u2060\u00ad"
+_INVISIBLE_CHARS += "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+_INVISIBLE = dict.fromkeys(map(ord, _INVISIBLE_CHARS))
 
 
 def _detection_copy(line: str) -> str:
