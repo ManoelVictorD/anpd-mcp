@@ -51,7 +51,7 @@ jobs:
       - name: Instalar dependências
         run: |
           pip install --require-hashes -r requirements-dev.txt
-                - name: Lint (ruff)
+      - name: Lint (ruff)
         run: |
           ruff check src tests fuzz scripts
           ruff format --check src tests fuzz scripts
@@ -136,7 +136,7 @@ jobs:
       - name: Instalar dependências
         run: |
           pip install --require-hashes -r requirements.txt
-                - name: Analisar
+      - name: Analisar
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: "/language:python"
