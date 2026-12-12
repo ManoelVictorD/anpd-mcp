@@ -152,6 +152,7 @@ def anpd_listar_guias(args: GuiasArgs) -> str:
     lista = store.por_tipo("guia")
     if args.tema:
         tema_norm = args.tema.strip().lower()
+
         def _casa(r: dict) -> bool:
             temas = r.get("temas")
             temas_txt = " ".join(temas).lower() if isinstance(temas, list) else ""

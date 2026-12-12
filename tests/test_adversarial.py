@@ -165,8 +165,13 @@ def test_snapshot_registro_nao_dict_reporta_sem_quebrar():
 
 def test_validar_registro_data_inexistente_e_tipos():
     base = {
-        "id": "x", "tipo": "guia", "titulo": "t", "resumo": "r",
-        "fonte_nome": "ANPD", "fonte_url": "https://www.gov.br/anpd", "versao": "1",
+        "id": "x",
+        "tipo": "guia",
+        "titulo": "t",
+        "resumo": "r",
+        "fonte_nome": "ANPD",
+        "fonte_url": "https://www.gov.br/anpd",
+        "versao": "1",
     }
     assert validar_registro({**base, "data": "2026-99-99"})
     assert validar_registro({**base, "temas": "nao-e-lista"})
