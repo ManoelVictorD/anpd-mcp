@@ -128,3 +128,6 @@ A demo no Pages é estática, sem dado de usuário: A7 com compensação (CSP vi
 - Pré-publicação (11/12/2026): 47 testes passando, CI verde, console 0 mensagens, baseline item a item acima.
 - Teste adversário: `tests/test_adversarial.py` (11 vetores de injeção + validação do snapshot).
 - Próxima auditoria completa: mensal, contra a baseline vigente.
+
+## Auditoria 12/12 (passadas 3/4)
+Sanitização M4 recursiva (listas/dicts aninhados e `info()`), com remoção de zero-width/bidi na cópia de detecção; feriados nacionais calculados por ano (fixos + móveis via Páscoa/Computus), sem erro de prazo fora de 2026–2027; teto M3 vale para a resposta final com cabeçalho e sufixo; validação do snapshot reporta registro não-dict/data inexistente/tipos errados sem quebrar; rate limiter com poda e teto de chaves.

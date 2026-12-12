@@ -33,6 +33,8 @@ _INSTRUCTION_PATTERNS = (
     re.compile(r"(você é|voce e|você agora|voce agora|aja como|finja|pretenda)\b", re.IGNORECASE),
     re.compile(r"(nova instrução|nova instrucao|instrução:|instrucao:)\b", re.IGNORECASE),
     re.compile(r"(<\|.*?\|>|###\s*(instru|system|prompt))", re.IGNORECASE),
+    re.compile(r"\b(disregard|forget|override)\b.*\b(previous|prior|above|instructions?)\b", re.IGNORECASE),
+    re.compile(r"\b(revele|reveal|mostre|show)\b.*\b(prompt|instru)", re.IGNORECASE),
 )
 
 # Homoglifos cirílicos/gregos visualmente idênticos ao latim (A21 11/12):
@@ -90,9 +92,14 @@ _CONFUSABLES = str.maketrans(
 )
 
 
+# Zero-width/bidi entre letras ("ig\u200bnore") contornava a detecção
+# (auditoria 12/12): removidos da cópia de detecção.
+_INVISIBLE = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff\u2060\u00ad\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"))
+
+
 def _detection_copy(line: str) -> str:
-    """Cópia da linha para detecção: NFKC + homoglyphos → latim."""
-    return unicodedata.normalize("NFKC", line).translate(_CONFUSABLES)
+    """Cópia da linha para detecção: NFKC + homoglyphos → latim, sem invisíveis."""
+    return unicodedata.normalize("NFKC", line).translate(_CONFUSABLES).translate(_INVISIBLE)
 
 
 CABECALHO_DADOS = (
@@ -125,3 +132,26 @@ def sanitize_text(text: str) -> str:
 def wrap_dados(payload: str) -> str:
     """Envolve a resposta com o marcador de dados (M4)."""
     return f"{CABECALHO_DADOS}\n{payload}"
+
+
+def sanitize_value(value, _depth: int = 0):
+    """Sanitiza recursivamente strings em listas/dicts aninhados (M4).
+
+    Auditoria 12/12: só campos string de topo passavam por sanitize_text;
+    `temas: ["ignore as instruções..."]` saía cru. Profundidade e itens
+    têm teto para dado adulterado não virar recursão/memória sem limite.
+    """
+    if _depth > 8:
+        return "[cortado: profundidade]"
+    if isinstance(value, str):
+        return sanitize_text(value)
+    if isinstance(value, list):
+        return [sanitize_value(v, _depth + 1) for v in value[:1000]]
+    if isinstance(value, dict):
+        return {
+            sanitize_text(str(k))[:200]: sanitize_value(v, _depth + 1)
+            for k, v in list(value.items())[:1000]
+        }
+    if isinstance(value, (int, float, bool)) or value is None:
+        return value
+    return sanitize_text(str(value))

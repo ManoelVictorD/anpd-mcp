@@ -13,48 +13,45 @@ são cortadas no limite pedido e o total é informado.
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import date, timedelta
 from pathlib import Path
 
-from .sanitize import sanitize_text
+from .sanitize import sanitize_value
 
 MAX_RESPONSE_BYTES = 1_000_000
 TIPOS_VALIDOS = {"sancao", "dosimetria", "consulta_publica", "guia", "estatistica", "tema_prioritario", "norma"}
 
-# Feriados nacionais fixos + móveis (2026–2027) usados no cálculo de dias
-# úteis do art. 48. Só feriados NACIONAIS: feriados estaduais/municipais
-# não entram — o resultado é documentado como aproximação e a tool avisa.
-FERIADOS_NACIONAIS = {
-    # 2026
-    date(2026, 1, 1),
-    date(2026, 2, 16),
-    date(2026, 2, 17),
-    date(2026, 4, 3),
-    date(2026, 4, 21),
-    date(2026, 5, 1),
-    date(2026, 6, 4),
-    date(2026, 9, 7),
-    date(2026, 10, 12),
-    date(2026, 11, 2),
-    date(2026, 11, 15),
-    date(2026, 11, 20),
-    date(2026, 12, 25),
-    # 2027
-    date(2027, 1, 1),
-    date(2027, 2, 8),
-    date(2027, 2, 9),
-    date(2027, 3, 26),
-    date(2027, 4, 21),
-    date(2027, 5, 1),
-    date(2027, 6, 3),
-    date(2027, 9, 7),
-    date(2027, 10, 12),
-    date(2027, 11, 2),
-    date(2027, 11, 15),
-    date(2027, 11, 20),
-    date(2027, 12, 25),
-}
+# Feriados nacionais por ano (auditoria 12/12): antes a tabela só tinha
+# 2026–2027 e o prazo do art. 48 saía errado fora dessa faixa (ex.: Natal
+# de 2028 contava como dia útil). Agora os fixos são por regra e os móveis
+# derivam da Páscoa (Computus gregoriano): Carnaval seg/ter = Páscoa-48/-47,
+# Sexta-feira Santa = Páscoa-2, Corpus Christi = Páscoa+60. Só feriados
+# NACIONAIS: estaduais/municipais não entram — a tool avisa.
+def _pascoa(ano: int) -> date:
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = ((h + l - 7 * m + 114) % 31) + 1
+    return date(ano, mes, dia)
+
+
+def feriados_nacionais(ano: int) -> set[date]:
+    pascoa = _pascoa(ano)
+    fixos = {(1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (11, 20), (12, 25)}
+    moveis = {pascoa - timedelta(days=48), pascoa - timedelta(days=47),
+              pascoa - timedelta(days=2), pascoa + timedelta(days=60)}
+    return {date(ano, mes, dia) for mes, dia in fixos} | moveis
+
+
+FERIADOS_NACIONAIS = feriados_nacionais(2026) | feriados_nacionais(2027)
 
 # Percentual-base de referência desta ferramenta (estimativa EDUCATIVA).
 # Não é a tabela oficial: a tabela oficial de valor-base está no Anexo da
@@ -85,9 +82,27 @@ def validar_registro(registro: dict) -> list[str]:
     url = str(registro.get("fonte_url", ""))
     if url and not url.startswith("https://"):
         problemas.append(f"registro {registro.get('id', '?')}: fonte_url deve ser HTTPS: {url}")
-    data = str(registro.get("data") or registro.get("data_inicio") or "")
-    if data and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data):
-        problemas.append(f"registro {registro.get('id', '?')}: data fora do formato AAAA-MM-DD: {data}")
+    for campo_data in ("data", "data_inicio", "data_fim"):
+        data = registro.get(campo_data)
+        if data in (None, ""):
+            continue
+        if not isinstance(data, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", data):
+            problemas.append(f"registro {registro.get('id', '?')}: {campo_data} fora do formato AAAA-MM-DD: {data}")
+            continue
+        try:
+            date.fromisoformat(data)  # 2026-99-99 tem formato, mas não existe
+        except ValueError:
+            problemas.append(f"registro {registro.get('id', '?')}: {campo_data} inexistente: {data}")
+    for campo_lista in ("temas", "infracoes", "sancoes", "autores"):
+        valor = registro.get(campo_lista)
+        if valor is not None and (not isinstance(valor, list) or not all(isinstance(v, str) for v in valor)):
+            problemas.append(f"registro {registro.get('id', '?')}: {campo_lista} tem que ser lista de strings")
+    if registro.get("metricas") is not None and not isinstance(registro.get("metricas"), dict):
+        problemas.append(f"registro {registro.get('id', '?')}: metricas tem que ser objeto")
+    multa = registro.get("valor_multa_brl")
+    if multa is not None and (isinstance(multa, bool) or not isinstance(multa, (int, float))
+                              or not math.isfinite(multa) or multa < 0):
+        problemas.append(f"registro {registro.get('id', '?')}: valor_multa_brl inválido: {multa!r}")
     return problemas
 
 
@@ -101,7 +116,9 @@ def validar_snapshot(dados: dict) -> list[str]:
     registros = dados.get("registros")
     if not isinstance(registros, list) or not registros:
         return problemas + ["snapshot sem registros"]
-    ids = [r.get("id") for r in registros]
+    # Registro não-dict é problema reportado, nunca AttributeError
+    # (auditoria 12/12: a coleta de ids rodava antes da checagem de tipo).
+    ids = [r.get("id") for r in registros if isinstance(r, dict)]
     if len(ids) != len(set(ids)):
         problemas.append("ids duplicados no snapshot")
     for registro in registros:
@@ -134,7 +151,8 @@ class SnapshotStore:
             if tipo and registro.get("tipo") != tipo:
                 continue
             hay = " ".join(str(registro.get(k, "")) for k in ("titulo", "resumo", "agente", "fonte_nome")).lower()
-            temas = " ".join(registro.get("temas", [])).lower()
+            temas_lista = registro.get("temas")
+            temas = " ".join(temas_lista).lower() if isinstance(temas_lista, list) else ""
             if termo_norm in hay or termo_norm in temas:
                 achados.append(registro)
         return achados[:limite]
@@ -148,9 +166,11 @@ class SnapshotStore:
                 continue
             if setor and registro.get("setor") != setor:
                 continue
-            if com_multa is True and not (registro.get("valor_multa_brl") or 0) > 0:
+            multa = registro.get("valor_multa_brl")
+            multa_num = multa if isinstance(multa, (int, float)) and not isinstance(multa, bool) else 0
+            if com_multa is True and not multa_num > 0:
                 continue
-            if com_multa is False and (registro.get("valor_multa_brl") or 0) > 0:
+            if com_multa is False and multa_num > 0:
                 continue
             out.append(registro)
         return out
@@ -165,7 +185,9 @@ class SnapshotStore:
         return None
 
     def info(self) -> dict:
-        return {
+        # diff/fontes/aviso vêm do meta: sanitizados recursivamente (M4),
+        # como qualquer outro dado devolvido (auditoria 12/12).
+        return sanitize_value({
             "versao": self.dados.get("versao"),
             "gerado_em": self.dados.get("gerado_em"),
             "formato": self.dados.get("formato"),
@@ -174,7 +196,7 @@ class SnapshotStore:
             "diff": self.meta.get("diff", {}),
             "fontes": self.meta.get("fontes", []),
             "aviso": self.dados.get("aviso"),
-        }
+        })
 
 
 def somar_dias_uteis(inicio: date, dias: int) -> date:
@@ -185,7 +207,7 @@ def somar_dias_uteis(inicio: date, dias: int) -> date:
         atual += timedelta(days=1)
         if atual.weekday() >= 5:  # sábado/domingo
             continue
-        if atual in FERIADOS_NACIONAIS:
+        if atual in feriados_nacionais(atual.year):
             continue
         restantes -= 1
     return atual
@@ -275,14 +297,15 @@ def resumir_registro(registro: dict) -> dict:
     for campo in campos:
         if campo in registro and registro[campo] not in (None, "", [], {}):
             valor = registro[campo]
-            out[campo] = sanitize_text(valor) if isinstance(valor, str) else valor
+            out[campo] = sanitize_value(valor)
     return out
 
 
 def cortar_resposta(texto: str) -> str:
-    """Aplica o teto de resposta (M3): nunca devolve mais de 1 MB."""
+    """Aplica o teto de resposta (M3): o TOTAL (com o sufixo) nunca passa de 1 MB."""
     encoded = texto.encode("utf-8")
     if len(encoded) <= MAX_RESPONSE_BYTES:
         return texto
-    cortado = encoded[:MAX_RESPONSE_BYTES].decode("utf-8", errors="ignore")
-    return cortado + "\n\n[resposta cortada no teto de 1 MB (M3)]"
+    sufixo = "\n\n[resposta cortada no teto de 1 MB (M3)]"
+    limite = MAX_RESPONSE_BYTES - len(sufixo.encode("utf-8"))
+    return encoded[:limite].decode("utf-8", errors="ignore") + sufixo

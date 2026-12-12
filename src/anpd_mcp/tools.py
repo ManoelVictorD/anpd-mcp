@@ -41,12 +41,15 @@ def get_store() -> SnapshotStore:
 
 
 def _erro(tool: str, mensagem: str) -> str:
-    return wrap_dados(json.dumps({"tool": tool, "erro": sanitize_text(mensagem)}, ensure_ascii=False, indent=2))
+    return cortar_resposta(
+        wrap_dados(json.dumps({"tool": tool, "erro": sanitize_text(mensagem)}, ensure_ascii=False, indent=2))
+    )
 
 
 def _ok(tool: str, payload: dict) -> str:
     texto = json.dumps({"tool": tool, **payload}, ensure_ascii=False, indent=2)
-    return wrap_dados(cortar_resposta(texto))
+    # O teto M3 vale para a resposta FINAL, cabeçalho [DADOS] incluído.
+    return cortar_resposta(wrap_dados(texto))
 
 
 def anpd_buscar(args: BuscaArgs) -> str:
@@ -77,7 +80,11 @@ def anpd_listar_sancoes(args: SancoesArgs) -> str:
         return _erro("anpd_listar_sancoes", str(e))
     store = get_store()
     lista = store.sancoes(ano=args.ano, setor=args.setor, com_multa=args.com_multa)[: args.limite]
-    total_multas = sum(r.get("valor_multa_brl") or 0 for r in store.sancoes())
+    total_multas = sum(
+        r["valor_multa_brl"]
+        for r in store.sancoes()
+        if isinstance(r.get("valor_multa_brl"), (int, float)) and not isinstance(r.get("valor_multa_brl"), bool)
+    )
     return _ok(
         "anpd_listar_sancoes",
         {
@@ -145,11 +152,12 @@ def anpd_listar_guias(args: GuiasArgs) -> str:
     lista = store.por_tipo("guia")
     if args.tema:
         tema_norm = args.tema.strip().lower()
-        lista = [
-            r
-            for r in lista
-            if tema_norm in " ".join(r.get("temas", [])).lower() or tema_norm in r.get("titulo", "").lower()
-        ]
+        def _casa(r: dict) -> bool:
+            temas = r.get("temas")
+            temas_txt = " ".join(temas).lower() if isinstance(temas, list) else ""
+            return tema_norm in temas_txt or tema_norm in str(r.get("titulo", "")).lower()
+
+        lista = [r for r in lista if _casa(r)]
     return _ok(
         "anpd_listar_guias",
         {
@@ -199,7 +207,7 @@ def anpd_prazo_incidente(args: PrazoArgs) -> str:
             "observacao": (
                 "Prazos em dias úteis, contados a partir da confirmação do incidente "
                 "(não da ocorrência). Considera fins de semana e feriados NACIONAIS "
-                "de 2026–2027; feriados estaduais/municipais não entram no cálculo. "
+                "calculados para o ano da data (fixos + móveis pela Páscoa); feriados estaduais/municipais não entram. "
                 "A comunicação pode ser preliminar e complementada em 20 dias úteis. "
                 "O cadastro no SEI da ANPD leva até 3 dias úteis — faça antes do incidente."
             ),

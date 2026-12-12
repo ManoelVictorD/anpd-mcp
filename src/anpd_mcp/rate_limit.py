@@ -41,6 +41,12 @@ class RateLimiter:
         """Consome um token da tool ou levanta RateLimitError."""
         agora = time.monotonic()
         with self._lock:
+            # Poda chaves expiradas e teto de chaves: nome de tool arbitrário
+            # não cresce o dict sem limite (auditoria 12/12).
+            for chave in [k for k, v in self._tokens.items() if not v or agora - v[-1] >= self.janela]:
+                del self._tokens[chave]
+            if tool not in self._tokens and len(self._tokens) >= 64:
+                raise RateLimitError(tool, self.limite)
             chamadas = [t for t in self._tokens.get(tool, []) if agora - t < self.janela]
             if len(chamadas) >= self.limite:
                 raise RateLimitError(tool, self.limite)
