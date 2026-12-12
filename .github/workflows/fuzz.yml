@@ -28,6 +28,6 @@ jobs:
         with:
           python-version: "3.12.16"
       - run: |
-                    pip install --require-hashes -r requirements.txt
+          pip install --require-hashes -r requirements.txt
           pip install --require-hashes -r fuzz/requirements-fuzz.txt
       - run: PYTHONPATH=src python fuzz/fuzz_validate.py -runs=5000 -seed=1

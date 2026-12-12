@@ -50,7 +50,7 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Instalar dependências
         run: |
-                    pip install --require-hashes -r requirements-dev.txt
+          pip install --require-hashes -r requirements-dev.txt
                 - name: Lint (ruff)
         run: |
           ruff check src tests fuzz scripts
@@ -109,7 +109,7 @@ jobs:
         # O pip-audit não tem filtro por severidade: o padrão é mais
         # restritivo que o mínimo da baseline (HIGH/CRITICAL).
         run: |
-                    pipx install pip-audit==2.10.1
+          pipx install pip-audit==2.10.1
           pip-audit -r requirements-dev.txt
 
   codeql:
@@ -135,7 +135,7 @@ jobs:
           python-version: "3.12.16"
       - name: Instalar dependências
         run: |
-                    pip install --require-hashes -r requirements.txt
+          pip install --require-hashes -r requirements.txt
                 - name: Analisar
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
@@ -239,7 +239,7 @@ jobs:
           python-version: "3.12.16"
       - name: Instalar Playwright + Chromium headless shell
         run: |
-                    pip install --require-hashes -r requirements-dev.txt
+          pip install --require-hashes -r requirements-dev.txt
           playwright install chromium-headless-shell --with-deps
       - name: Verificar console da demo
         run: python scripts/check_console.py
