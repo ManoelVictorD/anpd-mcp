@@ -12,6 +12,9 @@ on:
 
 permissions:
   contents: read
+
+env:
+  PYTHONPATH: src
   pages: write
   id-token: write
 
