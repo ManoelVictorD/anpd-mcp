@@ -23,6 +23,7 @@ from .sanitize import sanitize_value
 MAX_RESPONSE_BYTES = 1_000_000
 TIPOS_VALIDOS = {"sancao", "dosimetria", "consulta_publica", "guia", "estatistica", "tema_prioritario", "norma"}
 
+
 # Feriados nacionais por ano (auditoria 12/12): antes a tabela só tinha
 # 2026–2027 e o prazo do art. 48 saía errado fora dessa faixa (ex.: Natal
 # de 2028 contava como dia útil). Agora os fixos são por regra e os móveis
@@ -46,8 +47,12 @@ def _pascoa(ano: int) -> date:
 def feriados_nacionais(ano: int) -> set[date]:
     pascoa = _pascoa(ano)
     fixos = {(1, 1), (4, 21), (5, 1), (9, 7), (10, 12), (11, 2), (11, 15), (11, 20), (12, 25)}
-    moveis = {pascoa - timedelta(days=48), pascoa - timedelta(days=47),
-              pascoa - timedelta(days=2), pascoa + timedelta(days=60)}
+    moveis = {
+        pascoa - timedelta(days=48),
+        pascoa - timedelta(days=47),
+        pascoa - timedelta(days=2),
+        pascoa + timedelta(days=60),
+    }
     return {date(ano, mes, dia) for mes, dia in fixos} | moveis
 
 
@@ -100,8 +105,9 @@ def validar_registro(registro: dict) -> list[str]:
     if registro.get("metricas") is not None and not isinstance(registro.get("metricas"), dict):
         problemas.append(f"registro {registro.get('id', '?')}: metricas tem que ser objeto")
     multa = registro.get("valor_multa_brl")
-    if multa is not None and (isinstance(multa, bool) or not isinstance(multa, (int, float))
-                              or not math.isfinite(multa) or multa < 0):
+    if multa is not None and (
+        isinstance(multa, bool) or not isinstance(multa, (int, float)) or not math.isfinite(multa) or multa < 0
+    ):
         problemas.append(f"registro {registro.get('id', '?')}: valor_multa_brl inválido: {multa!r}")
     return problemas
 
@@ -187,16 +193,18 @@ class SnapshotStore:
     def info(self) -> dict:
         # diff/fontes/aviso vêm do meta: sanitizados recursivamente (M4),
         # como qualquer outro dado devolvido (auditoria 12/12).
-        return sanitize_value({
-            "versao": self.dados.get("versao"),
-            "gerado_em": self.dados.get("gerado_em"),
-            "formato": self.dados.get("formato"),
-            "total_registros": len(self.registros),
-            "por_tipo": self.meta.get("por_tipo", {}),
-            "diff": self.meta.get("diff", {}),
-            "fontes": self.meta.get("fontes", []),
-            "aviso": self.dados.get("aviso"),
-        })
+        return sanitize_value(
+            {
+                "versao": self.dados.get("versao"),
+                "gerado_em": self.dados.get("gerado_em"),
+                "formato": self.dados.get("formato"),
+                "total_registros": len(self.registros),
+                "por_tipo": self.meta.get("por_tipo", {}),
+                "diff": self.meta.get("diff", {}),
+                "fontes": self.meta.get("fontes", []),
+                "aviso": self.dados.get("aviso"),
+            }
+        )
 
 
 def somar_dias_uteis(inicio: date, dias: int) -> date:

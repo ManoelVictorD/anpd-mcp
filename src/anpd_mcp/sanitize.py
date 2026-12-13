@@ -150,10 +150,7 @@ def sanitize_value(value, _depth: int = 0):
     if isinstance(value, list):
         return [sanitize_value(v, _depth + 1) for v in value[:1000]]
     if isinstance(value, dict):
-        return {
-            sanitize_text(str(k))[:200]: sanitize_value(v, _depth + 1)
-            for k, v in list(value.items())[:1000]
-        }
+        return {sanitize_text(str(k))[:200]: sanitize_value(v, _depth + 1) for k, v in list(value.items())[:1000]}
     if isinstance(value, (int, float, bool)) or value is None:
         return value
     return sanitize_text(str(value))
