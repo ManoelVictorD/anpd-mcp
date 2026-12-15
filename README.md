@@ -37,8 +37,7 @@ Já existem `lgpd-mcp`, `br-data-law`, `brazil-law-mcp` e LGPD Sentinel AI — t
 ## Instalação e uso
 
 ```bash
-pip install anpd-mcp
-# ou, a partir do código:
+# A partir do código (publicação no PyPI não declarada):
 pip install -e .
 ```
 
