@@ -1,0 +1,9 @@
+{
+  "paths": [
+    "docs/index.html",
+    "docs/app.js",
+    "docs/styles.css"
+  ],
+  "maxBytes": 33698,
+  "nota": "medido 29303 bytes em 16/12/2026 +15% ratchet; meta: reduzir"
+}

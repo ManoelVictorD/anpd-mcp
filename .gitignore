@@ -19,3 +19,5 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+tools-axe/
+.coverage

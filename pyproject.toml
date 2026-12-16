@@ -58,3 +58,12 @@ skips = ["B101"]
 [tool.mypy]
 python_version = "3.12"
 strict = false
+
+# Elevação onda 6 (16/12/2026): coverage medido 74% — fail_under
+# ratchet logo abaixo; meta >=90 em subida registrada na matriz.
+[tool.coverage.run]
+source = ["src/anpd_mcp"]
+
+[tool.coverage.report]
+fail_under = 72
+show_missing = true
