@@ -30,7 +30,7 @@ dev = [
   "bandit==1.9.4",
   "pip-audit==2.10.1",
   "atheris==2.3.0",
-  "playwright==1.57.0",
+  "playwright==1.65.3",
 ]
 
 [project.scripts]
