@@ -1,7 +1,7 @@
 // axe-check.mjs — onda 6 (16/12/2026): axe-core real sobre docs/index.html
 // (jsdom), sem mudar a interface (pausa design). Ferramentas pinadas
 // instaladas pelo job do CI em tools-axe/:
-//   npm install --prefix tools-axe axe-core@4.14.1 jsdom@27.4.0
+//   npm ci --prefix tools-axe (lockfile versionado)
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
