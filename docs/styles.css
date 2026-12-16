@@ -250,3 +250,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
   font-size: 14px;
 }
 .rodape p { margin: 4px 0; }
+
+/* Personalidade onda 2 (16/12/2026): diário oficial — quebra o esqueleto gêmeo dos MCPs. */
+
+body{background:#f4f1e8} h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.01em}
+.marca-selo{border:2px solid currentColor;border-radius:2px;transform:rotate(-2deg)}
+.hero{border-top:6px double #7a3b12;border-bottom:1px solid #7a3b12}
+.hero-cartao{border-radius:2px;box-shadow:6px 6px 0 rgba(122,59,18,.25)}
+.cartao-ferramenta,.numeros>*{border-radius:2px;border-top:3px solid #7a3b12}
+.botao{border-radius:2px;text-transform:uppercase;letter-spacing:.06em}
