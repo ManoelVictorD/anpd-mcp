@@ -126,8 +126,10 @@ def sanitize_text(text: str) -> str:
         # posição da linha; o texto original é preservado, só citado.
         # Linha já citada ("> ") é dado neutralizado: não recitar, para
         # sanitizar ser idempotente (teste metamórfico A109).
-        if stripped and not stripped.startswith("> ") and any(
-            p.search(_detection_copy(stripped)) for p in _INSTRUCTION_PATTERNS
+        if (
+            stripped
+            and not stripped.startswith("> ")
+            and any(p.search(_detection_copy(stripped)) for p in _INSTRUCTION_PATTERNS)
         ):
             lines.append("> " + line)
         else:

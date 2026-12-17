@@ -4,6 +4,7 @@ Metamórfico: sanitizar é idempotente e nunca encurta o marcador de dado;
 golden: valores conhecidos da dosimetria/busca ficam travados;
 proveniência: todo registro do snapshot carrega fonte, data e versão.
 """
+
 import json
 from pathlib import Path
 
