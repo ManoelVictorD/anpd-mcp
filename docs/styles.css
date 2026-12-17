@@ -259,3 +259,14 @@ body{background:#f4f1e8} h1,h2{font-family:Georgia,'Times New Roman',serif;lette
 .hero-cartao{border-radius:2px;box-shadow:6px 6px 0 rgba(122,59,18,.25)}
 .cartao-ferramenta,.numeros>*{border-radius:2px;border-top:3px solid #7a3b12}
 .botao{border-radius:2px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Estados da UI (A95) na identidade do anpd-mcp: verde institucional,
+   pedra e âmbar de alerta — skeleton, vazio e erro com recuperação. */
+.estado-carregando { color: var(--verde-escuro); font-weight: 700; margin: 0 0 10px; }
+.estado-carregando::after { content: ""; display: block; height: 12px; margin-top: 8px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--verde-claro) 25%, var(--ambar-claro) 50%, var(--verde-claro) 75%);
+  background-size: 200% 100%; animation: brilho-anpd 1.4s ease-in-out infinite; }
+@keyframes brilho-anpd { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+@media (prefers-reduced-motion: reduce) { .estado-carregando::after { animation: none; } }
+.estado-erro { border: 1px solid var(--ambar); background: var(--ambar-claro); border-radius: 10px; padding: 14px; }
+.estado-erro p { margin: 0 0 10px; color: var(--texto); }

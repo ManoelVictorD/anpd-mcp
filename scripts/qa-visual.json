@@ -1,0 +1,42 @@
+{
+  "dir": "docs",
+  "base": "/",
+  "toolsDir": "tools-axe",
+  "entry": "index.html",
+  "keyText": "Catálogo das ferramentas",
+  "estados": {
+    "carregando": {
+      "delay": "**/data/snapshot.json"
+    },
+    "vazio": {
+      "steps": [
+        {
+          "fill": "#busca",
+          "value": "termo-inexistente-xyz"
+        },
+        {
+          "click": "#btn-busca"
+        }
+      ],
+      "assertText": "Nada encontrado no snapshot"
+    },
+    "erro": {
+      "abort": "**/data/snapshot.json",
+      "assertText": "Erro: não foi possível carregar o snapshot da ANPD",
+      "recoverySteps": [
+        {
+          "clickText": "Tentar carregar de novo"
+        },
+        {
+          "waitMs": 800
+        }
+      ],
+      "assertAfterText": "Faça uma consulta"
+    }
+  },
+  "baseline": "tests/visual/baseline-1440.png",
+  "maxDiffRatio": 0.045,
+  "axeMaxGraves": 0,
+  "overflowMaxPx": 1,
+  "settleMs": 700
+}

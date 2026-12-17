@@ -124,7 +124,11 @@ def sanitize_text(text: str) -> str:
         stripped = line.strip()
         # Detecção na cópia normalizada (homoglifo → latim), em qualquer
         # posição da linha; o texto original é preservado, só citado.
-        if stripped and any(p.search(_detection_copy(stripped)) for p in _INSTRUCTION_PATTERNS):
+        # Linha já citada ("> ") é dado neutralizado: não recitar, para
+        # sanitizar ser idempotente (teste metamórfico A109).
+        if stripped and not stripped.startswith("> ") and any(
+            p.search(_detection_copy(stripped)) for p in _INSTRUCTION_PATTERNS
+        ):
             lines.append("> " + line)
         else:
             lines.append(line)

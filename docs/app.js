@@ -123,7 +123,9 @@
     }).slice(0, 10);
     resultadoEl.appendChild(el("h3", achados.length + " registro(s) para \u201c" + termo + "\u201d"));
     if (!achados.length) {
-      resultadoEl.appendChild(el("p", "Nada encontrado no snapshot " + snapshot.versao + ". Tente outro termo (ex.: TikTok, biometria, dosimetria)."));
+      const vazio = el("p", "Nada encontrado no snapshot " + snapshot.versao + ". Tente outro termo (ex.: TikTok, biometria, dosimetria).", "resultado-vazio");
+      vazio.dataset.estado = "vazio";
+      resultadoEl.appendChild(vazio);
       return;
     }
     achados.forEach(function (r) { resultadoEl.appendChild(mostrarRegistro(r)); });
@@ -223,9 +225,23 @@
     document.getElementById("btn-dosimetria").addEventListener("click", estimarDosimetria);
     document.getElementById("btn-prazo").addEventListener("click", calcularPrazo);
 
+    buscarSnapshot();
+  }
+
+  function buscarSnapshot() {
+    var carregando = resultadoEl.querySelector("[data-estado='carregando']");
+    if (!carregando) {
+      carregando = el("p", "Carregando o snapshot da ANPD…", "estado-carregando");
+      carregando.setAttribute("data-estado", "carregando");
+      carregando.setAttribute("role", "status");
+      carregando.setAttribute("aria-busy", "true");
+      resultadoEl.appendChild(carregando);
+    }
     fetch("data/snapshot.json")
       .then(function (res) { if (!res.ok) throw new Error("snapshot indisponível"); return res.json(); })
       .then(function (dados) {
+        var c = resultadoEl.querySelector("[data-estado='carregando']");
+        if (c) c.remove();
         snapshot = dados;
         document.getElementById("num-registros").textContent = String(dados.registros.length);
         document.getElementById("num-versao").textContent = dados.versao;
@@ -236,7 +252,17 @@
       })
       .catch(function () {
         document.getElementById("num-registros").textContent = "indisponível";
-        resultadoEl.appendChild(el("p", "Não foi possível carregar o snapshot (data/snapshot.json).", "aviso"));
+        var c = resultadoEl.querySelector("[data-estado='carregando']");
+        if (c) c.remove();
+        var erro = el("div", null, "estado-erro");
+        erro.setAttribute("data-estado", "erro");
+        erro.setAttribute("role", "alert");
+        erro.appendChild(el("p", "Erro: não foi possível carregar o snapshot da ANPD. Confira a conexão e tente de novo — nenhum dado velho é exibido como se fosse atual."));
+        var botao = el("button", "Tentar carregar de novo", "botao botao-verde");
+        botao.type = "button";
+        botao.addEventListener("click", function () { erro.remove(); buscarSnapshot(); });
+        erro.appendChild(botao);
+        resultadoEl.appendChild(erro);
       });
   }
 

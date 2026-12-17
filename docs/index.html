@@ -134,7 +134,8 @@
     </div>
 
     <div class="resultado" id="resultado" aria-live="polite">
-      <p class="resultado-vazio">Faça uma consulta para ver o resultado aqui — com fonte, data e versão de cada registro.</p>
+      <p class="estado-carregando" data-estado="carregando" role="status" aria-busy="true">Carregando o snapshot da ANPD…</p>
+      <p class="resultado-vazio" data-estado="vazio">Faça uma consulta para ver o resultado aqui — com fonte, data e versão de cada registro.</p>
     </div>
   </section>
 
@@ -161,7 +162,7 @@
 
   <section class="secao" id="instalar">
     <h2>Instalar e usar</h2>
-    <pre class="codigo"><code>pip install anpd-mcp
+    <pre class="codigo" tabindex="0" aria-label="Comandos de instalação (área rolável)"><code>pip install anpd-mcp
 # ou, a partir do código:
 pip install -e .
 
