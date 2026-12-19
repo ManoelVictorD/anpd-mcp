@@ -3,8 +3,10 @@
 movimento reduzido no HTML servido (+ CSS externo). Falha se regredir."""
 import pathlib, re, sys
 raiz = pathlib.Path(__file__).resolve().parent.parent
-alvos = [raiz / "index.html", raiz / "public/index.html", raiz / "docs/index.html"]
-alvo = next((a for a in alvos if a.exists()), None)
+candidatos = sorted((a for a in raiz.rglob("index.html")
+                     if "node_modules" not in a.parts and "coverage" not in a.parts),
+                    key=lambda a: len(a.parts))
+alvo = candidatos[0] if candidatos else None
 if alvo is None:
     print("sem index.html"); sys.exit(1)
 html = alvo.read_text(encoding="utf-8", errors="ignore")
@@ -16,7 +18,8 @@ m = re.search(r'class="skip-link" href="#([^"]+)"', html)
 if m and f'id="{m.group(1)}"' not in html: erros.append("skip link sem ancora real")
 if ":focus-visible" not in texto: erros.append("sem foco visivel")
 if "prefers-reduced-motion" not in texto: erros.append("sem movimento reduzido")
-if 'lang=' not in html.split(">", 1)[0] and "<html" in html: erros.append("sem lang")
+tag_html = re.search(r"<html[^>]*>", html)
+if tag_html and "lang=" not in tag_html.group(0): erros.append("sem lang")
 positivos = re.findall(r'tabindex="[1-9]', html)
 if positivos: erros.append("tabindex positivo quebra a ordem natural")
 if erros:
