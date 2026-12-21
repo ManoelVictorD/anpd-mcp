@@ -97,7 +97,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
 
 .numeros {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 24px 0 0;
 }
@@ -129,10 +129,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
 
 .grade-ferramentas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 14px;
 }
 .cartao-ferramenta {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--branco);
   border: 1px solid var(--borda);
   border-radius: 8px;
@@ -181,10 +183,10 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
   border: 1px solid var(--borda);
   border-radius: 6px;
   font-size: 15px;
-  min-width: 220px;
+  min-width: min(220px, 100%);
 }
-.linha-form input[type="number"] { min-width: 160px; }
-.linha-form input[type="date"] { min-width: 180px; }
+.linha-form input[type="number"] { min-width: min(160px, 100%); }
+.linha-form input[type="date"] { min-width: min(180px, 100%); }
 .linha-form input[type="checkbox"] { min-width: auto; }
 .dica { color: var(--texto-suave); font-size: 13px; margin: 10px 0 0; }
 .dica code { background: var(--pedra-escura); padding: 1px 5px; border-radius: 4px; }
@@ -222,7 +224,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
 }
 .meta-dados {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 12px;
   margin: 0 0 16px;
 }
@@ -270,3 +272,5 @@ body{background:#f4f1e8} h1,h2{font-family:Georgia,'Times New Roman',serif;lette
 @media (prefers-reduced-motion: reduce) { .estado-carregando::after { animation: none; } }
 .estado-erro { border: 1px solid var(--ambar); background: var(--ambar-claro); border-radius: 10px; padding: 14px; }
 .estado-erro p { margin: 0 0 10px; color: var(--texto); }
+
+/* AUD-02 21/12/2026: grade de ferramentas com minimo de 300px vazava 4px em 320px (cartao ate 324px); minimo limitado a 100% da coluna. */
