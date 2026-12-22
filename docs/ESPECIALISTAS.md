@@ -44,3 +44,24 @@ divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→
 - Causa/correcao: wf-codeql-linguagens: matriz CodeQL com javascript-typescript, python (security-extended, build-mode none, category por linguagem).
 - Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
+
+## ESP-16 Acessibilidade: cores forçadas (2026-12-22)
+
+- Veredito: PASSA. Suporte real a `@media (forced-colors: active)` em
+  `docs/elevacao-a11y.css`, folha que a interface já carrega, sem redesenho e sem tocar
+  na identidade fora desse modo.
+- Critério: borda em `CanvasText`, fundo `Canvas`, link `LinkText`,
+  botão `ButtonFace`/`ButtonText`, campo `Field`/`FieldText`, foco
+  `:focus-visible` com contorno de 3px em `Highlight`, estado atual e
+  selecionado com contorno `Highlight`, desabilitado em `GrayText`,
+  selo/status/alerta com borda própria para nenhuma informação depender
+  só de cor de fundo, e `canvas`/`svg`/`img` com
+  `forced-color-adjust: auto`. Nenhum `forced-color-adjust: none`: a
+  paleta escolhida pela pessoa nunca é anulada.
+- Gate executável: `tests/test_forced_colors_esp16.py` cobra a media query, o foco visível em
+  `Highlight`, as cores do sistema e a ligação da folha na página, na
+  suíte de testes que o CI já executa. Remover o bloco reprova o CI.
+- Prova de render: Chromium headless local com emulação
+  `forced-colors: active` via CDP sobre a página real do repositório,
+  com `matchMedia` ativo e estilos computados conferidos; números e
+  HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
