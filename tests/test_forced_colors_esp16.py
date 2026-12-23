@@ -45,11 +45,16 @@ def test_pagina_carrega_folha_com_forced_colors():
 def test_runbook_operacao_completo_sem_travessao():
     from pathlib import Path
 
-    rb = (Path(__file__).resolve().parents[1] / "RUNBOOK.md").read_text(
-        encoding="utf-8")
-    for secao in ("## Escopo", "## Subida local", "## Publicação",
-                  "## Saúde e verificação", "## Incidente", "## Rollback",
-                  "## Contatos e papéis"):
+    rb = (Path(__file__).resolve().parents[1] / "RUNBOOK.md").read_text(encoding="utf-8")
+    for secao in (
+        "## Escopo",
+        "## Subida local",
+        "## Publicação",
+        "## Saúde e verificação",
+        "## Incidente",
+        "## Rollback",
+        "## Contatos e papéis",
+    ):
         assert secao in rb
     assert "\u2014" not in rb
     assert "canarytoken" not in rb.lower()
