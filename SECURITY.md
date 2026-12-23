@@ -34,4 +34,5 @@ Não vale reportar: o fato de o snapshot ser curado (não em tempo real) — iss
 
 | Versão | Suporte |
 |---|---|
-| `main` (1.x) | Suportada — recebe correções de segurança |
+| 1.0.x (atual: 1.0.0) | Sim, correções de segurança |
+| anteriores a 1.0.0 | Não |

@@ -1,0 +1,37 @@
+# anpd-mcp - Dados vivos e versionados da ANPD para agentes de IA
+
+> Demo: https://manoelvictord.github.io/anpd-mcp/ - catálogo das ferramentas + playground de consulta.
+
+Mapa da documentação deste repositório para leitores e agentes. Cada link aponta para um arquivo existente neste repo. O índice por modo de leitura fica em [docs/DOCUMENTACAO.md](docs/DOCUMENTACAO.md).
+
+## Tutorial
+
+- [README](README.md)
+
+## Guia de tarefa
+
+- [CONTRIBUTING](CONTRIBUTING.md)
+- [SUPPORT](SUPPORT.md)
+- [RUNBOOK](RUNBOOK.md)
+- [MOBILE](docs/MOBILE.md)
+- [ROLLBACK](docs/ROLLBACK.md)
+
+## Referência
+
+- [CHANGELOG](CHANGELOG.md)
+- [SECURITY](SECURITY.md)
+- [PRIVACY](PRIVACY.md)
+- [CODE OF CONDUCT](CODE_OF_CONDUCT.md)
+- [DESIGN](docs/DESIGN.md)
+- [DICIONARIO DE DADOS](docs/DICIONARIO-DE-DADOS.md)
+- [MATRIZ TESTES](docs/MATRIZ-TESTES.md)
+- [SLO](docs/SLO.md)
+
+## Explicação
+
+- [THREAT MODEL](THREAT-MODEL.md)
+- [INCIDENT RESPONSE](INCIDENT-RESPONSE.md)
+- [AUDITORIA ESPECIALIZADA](docs/AUDITORIA-ESPECIALIZADA.md)
+- [ESPECIALISTAS](docs/ESPECIALISTAS.md)
+- [PRODUTO](docs/PRODUTO.md)
+- [0001 registro de decisoes](docs/adr/0001-registro-de-decisoes.md)
