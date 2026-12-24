@@ -28,6 +28,8 @@ workflows:
     '.github/workflows/fuzz.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1'
+    '.github/workflows/links-integros.yml':
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/pages.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b'
