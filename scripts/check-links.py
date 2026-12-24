@@ -274,15 +274,11 @@ def conferir(raiz: Path, offline: bool, timeout: float, tentativas: int):
                 else:
                     erros.append(f"{relativo}: destino interno inexistente: {link}")
                     continue
-            if (
-                partes.fragment
-                and destino_resolvido.is_file()
-                and destino_resolvido.suffix.lower() in EXTENSOES
-            ):
+            if partes.fragment and destino_resolvido.is_file() and destino_resolvido.suffix.lower() in EXTENSOES:
                 ancora = urllib.parse.unquote(partes.fragment).lower()
-                if ancora not in ancoras_de(
-                    destino_resolvido, cache_ancoras
-                ) and ancora not in ids_renderizados(raiz, cache_ancoras):
+                if ancora not in ancoras_de(destino_resolvido, cache_ancoras) and ancora not in ids_renderizados(
+                    raiz, cache_ancoras
+                ):
                     erros.append(f"{relativo}: âncora inexistente: {link}")
     return erros, avisos, (total, internos, externos, ignorados)
 
@@ -291,9 +287,7 @@ def auto_teste() -> int:
     with tempfile.TemporaryDirectory(prefix="check-links-fixture-") as tmp:
         raiz = Path(tmp)
         (raiz / "docs").mkdir()
-        (raiz / "docs" / "guia.md").write_text(
-            "# Guia de uso\n\n## Instalação rápida\n\nTexto.\n", encoding="utf-8"
-        )
+        (raiz / "docs" / "guia.md").write_text("# Guia de uso\n\n## Instalação rápida\n\nTexto.\n", encoding="utf-8")
         (raiz / "README.md").write_text(
             "# Fixture\n\n"
             "[guia íntegro](docs/guia.md#instalacao-rapida)\n\n"
@@ -312,26 +306,17 @@ def auto_teste() -> int:
             if faltou:
                 print("  não detectado: " + ", ".join(faltou))
             return 1
-        print(
-            "AUTO-TESTE APROVADO: link quebrado, âncora quebrada e "
-            "imagem ausente reprovados; link íntegro aprovado."
-        )
+        print("AUTO-TESTE APROVADO: link quebrado, âncora quebrada e imagem ausente reprovados; link íntegro aprovado.")
         return 0
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Integridade de links (A174).")
     parser.add_argument("--root", default=".", help="raiz do repositório")
-    parser.add_argument(
-        "--offline", action="store_true", help="confere só destinos internos e âncoras"
-    )
+    parser.add_argument("--offline", action="store_true", help="confere só destinos internos e âncoras")
     parser.add_argument("--timeout", type=float, default=10.0)
-    parser.add_argument(
-        "--retries", type=int, default=3, help="tentativas por URL externa antes do veredito"
-    )
-    parser.add_argument(
-        "--self-test", action="store_true", help="prova o detector com fixture de link quebrado"
-    )
+    parser.add_argument("--retries", type=int, default=3, help="tentativas por URL externa antes do veredito")
+    parser.add_argument("--self-test", action="store_true", help="prova o detector com fixture de link quebrado")
     args = parser.parse_args()
     if args.self_test:
         return auto_teste()
