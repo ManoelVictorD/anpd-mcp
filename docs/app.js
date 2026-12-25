@@ -10,11 +10,11 @@
     { nome: "anpd_buscar", desc: "Busca textual no snapshot (título, resumo, agente, temas).", tag: "busca" },
     { nome: "anpd_listar_sancoes", desc: "Decisões sancionadoras da ANPD, com filtros por ano, setor e multa.", tag: "sanções" },
     { nome: "anpd_consultar_dosimetria", desc: "Estimativa educativa da multa pela Res. CD/ANPD nº 4/2023 (leve/média/grave, agravantes, cessação, teto).", tag: "dosimetria" },
-    { nome: "anpd_listar_consultas_publicas", desc: "Consultas públicas da ANPD — inclui a CP 03/2026 da dosimetria.", tag: "consultas" },
+    { nome: "anpd_listar_consultas_publicas", desc: "Consultas públicas da ANPD, inclui a CP 03/2026 da dosimetria.", tag: "consultas" },
     { nome: "anpd_listar_guias", desc: "Guias e orientações publicadas pela ANPD (ex.: Guia de Transparência, 25/11/2026).", tag: "guias" },
     { nome: "anpd_estatisticas_incidentes", desc: "Estatísticas de incidentes comunicados (art. 48): 971 avisos em 2026 contra 395 em 2025.", tag: "estatísticas" },
     { nome: "anpd_prazo_incidente", desc: "Prazo do art. 48: 3 dias úteis para comunicar, 20 dias úteis para o relatório completo.", tag: "prazos" },
-    { nome: "anpd_temas_prioritarios", desc: "Mapa de Temas Prioritários 2026–2027 (Res. CD/ANPD nº 30/2025).", tag: "temas" },
+    { nome: "anpd_temas_prioritarios", desc: "Mapa de Temas Prioritários 2026 a 2027 (Res. CD/ANPD nº 30/2025).", tag: "temas" },
     { nome: "anpd_snapshot_info", desc: "Versão, fontes e diff do snapshot de dados da ANPD.", tag: "versão" }
   ];
 
@@ -56,8 +56,8 @@
     a.rel = "noopener";
     a.textContent = registro.fonte_nome;
     p.appendChild(a);
-    p.appendChild(document.createTextNode(" · Data: " + (registro.data || registro.data_inicio || "—") +
-      (registro.data_aproximada ? " (aproximada — só o mês é conhecido)" : "") +
+    p.appendChild(document.createTextNode(" · Data: " + (registro.data || registro.data_inicio || "-") +
+      (registro.data_aproximada ? " (aproximada, só o mês é conhecido)" : "") +
       " · Versão do snapshot: " + registro.versao));
     return p;
   }
@@ -160,16 +160,16 @@
     var base = faturamento * percentual;
     var desconto = { sem_cessacao: 0, antes_procedimento: 0.75, ate_instauracao: 0.5, ate_primeira_instancia: 0.3 }[cessacao];
     var estimado = Math.min(base * (1 - desconto), Math.min(faturamento * 0.02, 50000000));
-    resultadoEl.appendChild(el("h3", "Estimativa de multa — infração " + classe));
+    resultadoEl.appendChild(el("h3", "Estimativa de multa, infração " + classe));
     var p = el("p", "", "");
     p.appendChild(document.createTextNode("Valor estimado: "));
     p.appendChild(el("strong", "R$ " + estimado.toLocaleString("pt-BR", { minimumFractionDigits: 2 }), "valor"));
     resultadoEl.appendChild(p);
     resultadoEl.appendChild(el("p", "Valor-base: R$ " + base.toLocaleString("pt-BR", { minimumFractionDigits: 2 }) +
-      " (faturamento × " + (percentual * 100).toFixed(1) + "% — percentual-base de referência desta ferramenta). " +
+      " (faturamento × " + (percentual * 100).toFixed(1) + "%, percentual-base de referência desta ferramenta). " +
       "Desconto por cessação: " + Math.round(desconto * 100) + "%. " +
       "Teto legal: min(2% do faturamento, R$ 50 milhões por infração)."));
-    mostrarAviso("ESTIMATIVA EDUCATIVA — não é parecer jurídico e não substitui a tabela oficial de valor-base do Anexo da Resolução CD/ANPD nº 4/2023. A dosimetria está em revisão pela Consulta Pública 03/2026.");
+    mostrarAviso("ESTIMATIVA EDUCATIVA, não é parecer jurídico e não substitui a tabela oficial de valor-base do Anexo da Resolução CD/ANPD nº 4/2023. A dosimetria está em revisão pela Consulta Pública 03/2026.");
   }
 
   function calcularPrazo() {
@@ -191,7 +191,7 @@
     p2.appendChild(document.createTextNode("Relatório completo até: "));
     p2.appendChild(el("strong", formatarData(relatorio), "valor"));
     resultadoEl.appendChild(p2);
-    mostrarAviso("Prazos em dias úteis (Res. CD/ANPD nº 15/2024), com feriados nacionais de 2026–2027. Feriados estaduais/municipais não entram no cálculo. A comunicação pode ser preliminar e complementada em 20 dias úteis.");
+    mostrarAviso("Prazos em dias úteis (Res. CD/ANPD nº 15/2024), com feriados nacionais de 2026 a 2027. Feriados estaduais/municipais não entram no cálculo. A comunicação pode ser preliminar e complementada em 20 dias úteis.");
   }
 
   function trocarAba(nome) {
@@ -257,7 +257,7 @@
         var erro = el("div", null, "estado-erro");
         erro.setAttribute("data-estado", "erro");
         erro.setAttribute("role", "alert");
-        erro.appendChild(el("p", "Erro: não foi possível carregar o snapshot da ANPD. Confira a conexão e tente de novo — nenhum dado velho é exibido como se fosse atual."));
+        erro.appendChild(el("p", "Erro: não foi possível carregar o snapshot da ANPD. Confira a conexão e tente de novo, nenhum dado velho é exibido como se fosse atual."));
         var botao = el("button", "Tentar carregar de novo", "botao botao-verde");
         botao.type = "button";
         botao.addEventListener("click", function () { erro.remove(); buscarSnapshot(); });
