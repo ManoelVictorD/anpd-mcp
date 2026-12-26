@@ -100,3 +100,11 @@ divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→
 - ESP-21 N/A: o anpd-mcp serve dado público versionado para agentes de
   IA, mas não treina modelo nem serve modelo próprio. Sem treino e sem
   serviço de modelo, a validação de esquema de treino não tem superfície.
+- Correção pós-cético (2026-12-26, mesma passada): a verificação
+  independente achou cinco capturas vazias no `scripts/qa-visual.mjs`
+  (estilo de congelamento, espera das fontes, espera de texto, saída
+  do estado carregando e navegação do estado de erro), fora do
+  alcance da afirmação sobre o código de produto. Cada uma agora
+  registra o aviso no stderr do script, sem mudar o que reprova, e a
+  varredura refeita não deixou captura vazia sem registro nem
+  justificativa neste repositório.
