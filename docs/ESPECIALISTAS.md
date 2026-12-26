@@ -70,3 +70,33 @@ divergência reabre o departamento na mesma frente (ciclo reprovar→corrigir→
 
 - ESP-18 Documentação e DX: PASSA nesta passada. Criado `llms.txt` na raiz com título, resumo coerente com o README e links só para arquivos existentes, conferidos um a um. Índice Diátaxis em `docs/DOCUMENTACAO.md` separando tutorial, guia de tarefa, referência e explicação sobre os documentos que existem, com modo ausente registrado quando for o caso, sem conteúdo inventado.
 - ESP-19 Release e supply chain: PASSA nesta passada no recorte conferido. `SECURITY.md` ganhou tabela de versões suportadas verdadeira para a versão real do repo (1.0.0), preservado o canal de reporte já existente. CHANGELOG conferido contra essa versão. Sem docs/RELEASE.md próprio até esta data: lacuna registrada, nenhum guia inventado.
+
+## ESP-15 a ESP-21 (2026-12-26)
+
+- ESP-15 N/A: a página de apresentação em `docs/index.html` mostra
+  contagens e registros em texto e tabela, sem nenhuma imagem de
+  conteúdo. Logo e ícones não são conteúdo editorial, e `srcset` sem
+  imagem raster seria declaração falsa.
+- ESP-16 PASSA: página única com título descritivo próprio, nomeando o
+  servidor de dados vivos da ANPD para agentes de IA. Não há troca de
+  vista em SPA para atualizar título; a navegação é por âncora na mesma
+  página.
+- ESP-17 PASSA: varredura executada em Python e JavaScript. O único
+  `except: pass` está em teste de timeout, onde a exceção é o resultado
+  esperado e o teste falha se ela não vier. No código de produto, erro
+  de leitura do snapshot vira estado visível de indisponível na página,
+  nunca silêncio.
+- ESP-18 PASSA, criado nesta passada: o servidor não lê variável de
+  ambiente de produto, pois os dados da ANPD vêm versionados e sem chave.
+  O `.env.example` novo registra essa ausência e lista só as variáveis
+  opcionais de ferramenta de QA.
+- ESP-19 PASSA, conferido no conteúdo real: `dependency-review` no
+  `ci.yml`, em pull request, action por SHA completo conforme o
+  `actions.lock` e reprovação em severidade alta de dependência
+  adicionada ou atualizada.
+- ESP-20 PASSA: `docs/SLO.md` define quando chamar pessoa, snapshot
+  vencido ou demonstração fora do ar, e o que fica só para revisão,
+  como variação esperada de contagem de registros.
+- ESP-21 N/A: o anpd-mcp serve dado público versionado para agentes de
+  IA, mas não treina modelo nem serve modelo próprio. Sem treino e sem
+  serviço de modelo, a validação de esquema de treino não tem superfície.
